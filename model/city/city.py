@@ -29,10 +29,36 @@ class City:
 
     def get_resilience_factor_array(self):
         res_fact = []
-        for i in self.grid.rows:
+        for i in range(self.grid.rows):
             row = []
-            for j in self.grid.cols:
+            for j in range(self.grid.cols):
                 cell = self.grid.grid[i][j]
-                row.append(cell.res_factor)
+                row.append(cell.resilience_factor)
             res_fact.append(row)
         return np.array(res_fact)
+
+    def get_partition_array(self):
+        partitions = []
+        for i in range(self.grid.rows):
+            row = []
+            for j in range(self.grid.cols):
+                cell = self.grid.grid[i][j]
+                row.append(cell.partition)
+            partitions.append(row)
+        return np.array(partitions)
+
+    def get_filled_locations_mask(self):
+        mask = []
+        for i in range(self.grid.rows):
+            row = []
+            for j in range(self.grid.cols):
+                cell = self.grid.grid[i][j]
+                if cell.is_empty():
+                    row.append(False)
+                else:
+                    row.append(True)
+            mask.append(row)
+        return np.array(mask)
+
+    def __getitem__(self, item: Location2D):
+        return self.grid[item].obj

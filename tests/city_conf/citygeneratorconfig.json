@@ -1,50 +1,68 @@
 {
+  "type": "Manual",
   "name": "Mid-sized City",
   "grid": {
-      "grid_size": [5,5],
-      "origin": "center"
+    "grid_size": [
+      5,
+      5
+    ],
+    "origin": "center"
   },
   "structures": [
     {
-      "status" : "Operational",
+      "status": "Operational",
       "type": "Residence",
       "category": "residence",
       "n_people": 3,
-      "location": [-1, -1],
+      "location": [
+        -1,
+        -1
+      ],
       "structure_id": "0"
     },
     {
-      "status" : "Operational",
+      "status": "Operational",
       "type": "Residence",
       "category": "residence",
       "n_people": 6,
-      "location": [-2, -2],
+      "location": [
+        -2,
+        -2
+      ],
       "structure_id": "1"
     },
     {
-      "status" : "Operational",
+      "status": "Operational",
       "type": "Residence",
       "category": "residence",
       "n_people": 5,
-      "location": [0, 0],
+      "location": [
+        0,
+        0
+      ],
       "structure_id": "2"
     },
     {
-      "status" : "Operational",
+      "status": "Operational",
       "type": "Residence",
       "category": "residence",
       "n_people": 1,
-      "location": [1, 1],
+      "location": [
+        1,
+        1
+      ],
       "structure_id": "3"
     },
     {
-      "status" : "Operational",
+      "status": "Operational",
       "type": "Residence",
       "category": "residence",
       "n_people": 2,
-      "location": [2, 2],
+      "location": [
+        2,
+        2
+      ],
       "structure_id": "4"
     }
-
   ]
 }

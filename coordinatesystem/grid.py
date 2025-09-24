@@ -19,12 +19,16 @@ class Grid2D:
         def __init__(self, location: Location2D, obj: object = None):
             self.location = location
             self.obj = obj
+            self.partition = None
 
         def __repr__(self):
             return f"Cell(location={self.location}, object={self.obj})"
 
         def __str__(self):
             return f"Cell at {self.location} with object {self.obj if self.obj else 'None'}"
+
+        def is_empty(self):
+            return self.obj is None
 
     def __init__(self, m: int, n: int, origin_location: Origin = Origin.TOP_LEFT):
         self.rows = m
@@ -115,7 +119,7 @@ class Grid2D:
             for c in range(self.cols):
                 yield self.grid[r][c]
 
-    def __iter__(self) -> Iterator[Location2D]:
+    def __iter__(self) -> Iterator[Cell]:
         return (cell for row in self.grid for cell in row)
 
     def __getitem__(self, item: Location2D):
@@ -131,5 +135,3 @@ class Grid2D:
         n = conf['grid_size'][1]
         origin = Origin[conf['origin'].upper()]
         return cls(m, n, origin_location=origin)
-
-

@@ -1,0 +1,17 @@
+{
+  "periodic": false,
+  "arrival_rate": "x<3 : 3; 3 < x <= 20 : 5*x; 10 < x <= 100 : 40; 100 < x <= 115 : -0.5*x + 95; 115 < x <= 150 : -x + 151; else : 1",
+  "events": [
+    {
+      "type": "earthquake",
+      "magnitude": 8.0,
+      "depth": 20.0,
+      "source_location": [
+        0,
+        0
+      ],
+      "time": 3,
+      "description": "A big earthquake has occurred in the mid-sized city."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "type": "random",
+  "name": "Random Large City",
+  "ground_mechanics_kernel": {
+    "center": [
+      0,
+      0
+    ],
+    "L_major": 30.0,
+    "L_minor": 30.0,
+    "angle_deg": 0.0,
+    "profile": "gauss",
+    "lam": 1.2,
+    "p": 2.0,
+    "orientation": "center_strong"
+  },
+  "grid": {
+    "grid_size": [
+      99,
+      99
+    ],
+    "origin": "center"
+  },
+  "structure_types": [
+    "RESIDENCE",
+    "MUSEUM",
+    "HISTORICAL_BUILDING",
+    "BRIDGE",
+    "RELIGIOUS_BUILDING",
+    "SPORTS_CENTER",
+    "FINANCE_CENTER",
+    "FIREFIGHTERS_AND_SECURITY_FORCES_FACILITY",
+    "ELECTRICITY_GAS_WATER_NETWORK",
+    "OFFICE_BUILDING_AND_COMMUNICATION",
+    "SHOP",
+    "SHOPPING_CENTER",
+    "GOVERNMENT_BUILDING",
+    "HOSPITAL",
+    "SCHOOL"
+  ],
+  "number_of_people_structure": {
+    "RESIDENCE": [
+      1,
+      6
+    ],
+    "MUSEUM": [
+      200,
+      400
+    ],
+    "HISTORICAL_BUILDING": [
+      200,
+      400
+    ],
+    "BRIDGE": [
+      50,
+      150
+    ],
+    "RELIGIOUS_BUILDING": [
+      200,
+      800
+    ],
+    "SPORTS_CENTER": [
+      5,
+      20
+    ],
+    "FINANCE_CENTER": [
+      10,
+      100
+    ],
+    "FIREFIGHTERS_AND_SECURITY_FORCES_FACILITY": [
+      10,
+      1000
+    ],
+    "ELECTRICITY_GAS_WATER_NETWORK": [
+      2,
+      20
+    ],
+    "OFFICE_BUILDING_AND_COMMUNICATION": [
+      20,
+      50
+    ],
+    "SHOP": [
+      20,
+      50
+    ],
+    "SHOPPING_CENTER": [
+      30,
+      80
+    ],
+    "GOVERNMENT_BUILDING": [
+      15,
+      50
+    ],
+    "HOSPITAL": [
+      50,
+      100
+    ],
+    "SCHOOL": [
+      20,
+      30
+    ]
+  },
+  "structure_type_probabilities": {
+    "RESIDENCE": 0.550,
+    "SHOP": 0.066,
+    "OFFICE_BUILDING_AND_COMMUNICATION": 0.035,
+    "RELIGIOUS_BUILDING": 0.025,
+    "SCHOOL": 0.040,
+    "SPORTS_CENTER": 0.022,
+    "HOSPITAL": 0.005,
+    "GOVERNMENT_BUILDING": 0.005,
+    "MUSEUM": 0.001,
+    "HISTORICAL_BUILDING": 0.006,
+    "SHOPPING_CENTER": 0.005,
+    "FINANCE_CENTER": 0.003,
+    "FIREFIGHTERS_AND_SECURITY_FORCES_FACILITY": 0.006,
+    "ELECTRICITY_GAS_WATER_NETWORK": 0.030,
+    "BRIDGE": 0.001,
+    "NONE": 0.20
+  },
+  "n_partitions": 10,
+  "resilience_factor_interval": [0,1]
+}

@@ -41,12 +41,16 @@ class Status(Enum):
     DAMAGED = "DAMAGED"
     DESTROYED = "DESTROYED"
 
+
 class DamageLevel(Enum):
     NONE = "NONE"
     MINOR = "MINOR"
     MODERATE = "MODERATE"
     SEVERE = "SEVERE"
     COMPLETE = "COMPLETE"
+
+
+
 
 
 class Structure(metaclass=Data):
@@ -66,16 +70,18 @@ class Complex(Structure):
         self.structures = structures if structures is not None else []
 
 
-class Individual(Structure):
+class SingleBuilding(Structure):
     def __init__(self, name=None, location: Location2D = None, category: StructureType = None, structure_id=None,
-                 status=None):
+                 status=None, number_of_people=0):
         super().__init__(name, location, structure_id=structure_id, status=status)
         self.category = category
+        self.number_of_people = number_of_people
 
 
-class Infrastructure(Individual):
-    def __init__(self, name=None, location: Location2D = None, category: StructureType = None, structure_id=None, status=None):
-        super().__init__(name, location, category, structure_id, status=status)
+class Infrastructure(SingleBuilding):
+    def __init__(self, name=None, location: Location2D = None, category: StructureType = None, structure_id=None,
+                 status=None, number_of_people=0):
+        super().__init__(name, location, category, structure_id, status=status, number_of_people=number_of_people)
 
     @classmethod
     def from_dict(cls, conf):
@@ -88,11 +94,11 @@ class Infrastructure(Individual):
         )
 
 
-class PublicService(Individual):
-    def __init__(self, name=None, location: Location2D = None, category: StructureType = None, structure_id=None, status=None,
+class PublicService(SingleBuilding):
+    def __init__(self, name=None, location: Location2D = None, category: StructureType = None, structure_id=None,
+                 status=None,
                  number_of_people=0):
-        super().__init__(name, location, category, structure_id, status=status)
-        self.number_of_people = number_of_people
+        super().__init__(name, location, category, structure_id, status=status, number_of_people=number_of_people)
 
     @classmethod
     def from_dict(cls, conf):
@@ -102,15 +108,15 @@ class PublicService(Individual):
             category=StructureType[conf["category"].upper()],
             structure_id=conf.get("structure_id"),
             number_of_people=conf.get("n_people", 0),
-            status = Status[conf.get("status", "OPERATIONAL").upper()]
+            status=Status[conf.get("status", "OPERATIONAL").upper()]
         )
 
 
-class Residence(Individual):
-    def __init__(self, name=None, location: Location2D = None, category: StructureType = None, structure_id=None, status=None,
+class Residence(SingleBuilding):
+    def __init__(self, name=None, location: Location2D = None, category: StructureType = None, structure_id=None,
+                 status=None,
                  number_of_people=0):
-        super().__init__(name, location, category, structure_id, status=status)
-        self.number_of_people = number_of_people
+        super().__init__(name, location, category, structure_id, status=status, number_of_people=number_of_people)
 
     def __str__(self):
         return f"Residence(name={self.name}, location={self.location}, category={self.category}, structure_id={self.structure_id}, number_of_people={self.number_of_people})"

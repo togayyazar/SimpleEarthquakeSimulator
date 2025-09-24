@@ -10,9 +10,8 @@ import simpy
 
 
 class Effect(abc.ABC):
-    def __init__(self, env: simpy.Environment, city: City):
+    def __init__(self, city: City):
         self.city = city
-        self.effect_queue = simpy.Store(env)
 
     @abc.abstractmethod
     def affect_prob(self, earthquake: Earthquake):
@@ -21,21 +20,25 @@ class Effect(abc.ABC):
 
 class EarthquakeEffect(Effect):
 
-    def __init__(self, env: simpy.Environment, city: City):
-        super().__init__(env, city)
+    def __init__(self, city: City):
+        super().__init__(city)
 
     def affect_prob(self, earthquake: Earthquake):
         for structure in self.city.structures:
             distance = self._euclidean(earthquake.source_location, structure.location, earthquake.depth)
-            params = {"a0": -3.5, "a1": 1.0, "a2": 0, "a3": 0.35, "sigma_lnIM": 0.6, "theta0": 0.8,
+            params = {"a0": -0.40, "a1": 1.0, "a2": 0, "a3": -10, "sigma_lnIM": 0.5, "theta0": 0.8,
                       "beta_c": 0.5, "return_array": True}
 
             structure_location = structure.location
-            gm = self.city.grid[structure_location].res_factor
+            gm = self.city.grid[structure_location].resilience_factor
             measure_of_effect = self.collapse_prob(earthquake.magnitude, distance, gm, 0, params)
             damage_level = self.sample_categorical(measure_of_effect["array"], n_sims=1)
 
             structure.effect = damage_level
+
+    @classmethod
+    def mu_lnIM(cls, M, R, S, a0=-1.0, a1=1.0, a2=1.0, a3=1.0):
+        return a0 + a1 * M + a2 * np.log(R) + a3 * S
 
     @classmethod
     def sample_categorical(cls, prob_stack, n_sims=1, rng=None, return_labels=True):
@@ -66,9 +69,7 @@ class EarthquakeEffect(Effect):
         dy = (structure_location.y - source_location.y) * cell_size
         return np.sqrt(dx * dx + dy * dy + depth ** 2)
 
-    @classmethod
-    def mu_lnIM(cls, M, R, S, a0=-1.0, a1=1.0, a2=1.0, a3=-1.0):
-        return a0 + a1 * M + a2 * np.log(R) + a3 * S
+
 
     @classmethod
     def collapse_prob(cls, M, R_km, S, rho, params):
@@ -121,6 +122,6 @@ class EarthquakeEffect(Effect):
         if params.get("return_array", False):
             result["array"] = np.stack(
                 [p_none, p_minor, p_moderate, p_severe, p_complete], axis=-1
-            )  # last axis = categories in this order
+            )
 
         return result
